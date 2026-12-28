@@ -184,7 +184,10 @@
         if (btn) { btn.disabled = true; btn.textContent = "Envoi en cours…"; }
         window.fetch(form.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), { method: "POST", headers: { Accept: "application/json" }, body: new FormData(form) })
           .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-          .then(function () {
+          .then(function (data) {
+            /* FormSubmit peut refuser l'envoi sans erreur HTTP (formulaire pas encore activé…) :
+               success vaut alors "false". On repasse par l'envoi classique, qui affiche sa page. */
+            if (!data || String(data.success) === "false") throw new Error((data && data.message) || "Envoi refusé");
             form.innerHTML = '<div class="rounded-md border border-line bg-mist p-6" role="status"><p class="font-display text-xl font-600 text-ink">Votre demande est bien partie.</p><p class="mt-2 text-body">Merci de votre confiance. L\'équipe Pilotech vous recontacte sous 24 heures ouvrées.</p></div>';
             form.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
           })
