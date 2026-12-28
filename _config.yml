@@ -45,7 +45,7 @@ company:
 # ---- Formulaires : FormSubmit (aucun backend requis) ----
 # Au premier envoi, FormSubmit envoie un e-mail de confirmation à cette adresse.
 forms:
-  destinataire: "info.pilotech@gmail.com"
+  destinataire: "fabrice.pilotech@gmail.com"
   endpoint_base: "https://formsubmit.co/"
 
 # ---- Navigation principale ----
