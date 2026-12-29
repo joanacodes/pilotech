@@ -57,7 +57,7 @@ Les trois sites satellites contenaient des données contradictoires ou des reste
   lundi–vendredi 8 h–18 h et samedi 9 h–13 h. Retenu : 9 h–18 h en semaine (`_config.yml`, `hours_label`, et
   `openingHoursSpecification` dans `seo.html`). À confirmer.
 - **E-mail** : `info.pilotech@gmail.com` partout ; le site VMI mentionnait aussi `info@pilotech.eu` dans un en-tête.
-  À confirmer, et à mettre à jour dans `_config.yml` (`company.email` et `forms.destinataire`).
+  À confirmer, et à mettre à jour dans `_config.yml` (`company.email`). L'adresse de réception des formulaires se règle dans le Worker `forms-pilotech`.
 - **Domaine** : `url: https://pilotech.eu` dans `_config.yml`. C'est aujourd'hui l'adresse du site Squarespace
   (Teknopoint). Si le site unifié doit le remplacer, c'est correct : basculer le DNS vers GitHub Pages et créer le
   fichier `CNAME`. Sinon, choisir un autre domaine et le renseigner dans `url:`. Le site Squarespace a de toute façon

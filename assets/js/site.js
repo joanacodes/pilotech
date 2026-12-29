@@ -166,7 +166,7 @@
     start();
   }
 
-  /* Formulaires : validation en français, envoi FormSubmit en arrière-plan (repli : envoi classique) */
+  /* Formulaires : validation en français, envoi en arrière-plan au service d'envoi Pilotech */
   function initForms() {
     document.querySelectorAll("form[novalidate]").forEach(function (form) {
       var next = form.querySelector('input[name="_next"]');
@@ -178,20 +178,36 @@
           if (first) { first.focus(); first.reportValidity(); }
           return;
         }
-        if (!form.hasAttribute("data-formsubmit") || !window.fetch || !window.FormData) return;
+        if (!form.hasAttribute("data-formulaire") || !window.fetch || !window.FormData) return;
         e.preventDefault();
         var btn = form.querySelector('button[type="submit"]'), label = btn ? btn.textContent : "";
         if (btn) { btn.disabled = true; btn.textContent = "Envoi en cours…"; }
-        window.fetch(form.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), { method: "POST", headers: { Accept: "application/json" }, body: new FormData(form) })
-          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        var alerte = form.querySelector("[data-envoi-erreur]");
+        if (alerte) alerte.hidden = true;
+        var controle = window.AbortController ? new AbortController() : null;
+        var minuteur = setTimeout(function () { if (controle) controle.abort(); }, 15000);
+        window.fetch(form.action, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(form), signal: controle ? controle.signal : undefined })
+          .then(function (r) { return r.json(); })
           .then(function (data) {
-            /* FormSubmit peut refuser l'envoi sans erreur HTTP (formulaire pas encore activé…) :
-               success vaut alors "false". On repasse par l'envoi classique, qui affiche sa page. */
-            if (!data || String(data.success) === "false") throw new Error((data && data.message) || "Envoi refusé");
+            clearTimeout(minuteur);
+            if (!data || data.ok !== true) throw new Error((data && data.message) || "Envoi refusé");
             form.innerHTML = '<div class="rounded-md border border-line bg-mist p-6" role="status"><p class="font-display text-xl font-600 text-ink">Votre demande est bien partie.</p><p class="mt-2 text-body">Merci de votre confiance. L\'équipe Pilotech vous recontacte sous 24 heures ouvrées.</p></div>';
             form.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
           })
-          .catch(function () { if (btn) { btn.disabled = false; btn.textContent = label; } form.submit(); });
+          .catch(function () {
+            /* Service injoignable ou délai dépassé : on le dit, avec le téléphone ; le visiteur peut réessayer */
+            clearTimeout(minuteur);
+            if (btn) { btn.disabled = false; btn.textContent = label; }
+            if (!alerte) {
+              alerte = document.createElement("p");
+              alerte.setAttribute("data-envoi-erreur", "");
+              alerte.setAttribute("role", "alert");
+              alerte.style.cssText = "margin-top:12px;padding:12px 14px;border-radius:6px;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;font-size:14px;line-height:1.5";
+              form.appendChild(alerte);
+            }
+            alerte.textContent = "L'envoi n'a pas abouti. Réessayez dans un instant, ou appelez-nous au 01 85 44 12 53.";
+            alerte.hidden = false;
+          });
       });
     });
   }

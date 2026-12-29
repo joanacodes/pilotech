@@ -11,8 +11,8 @@ Mise à jour n°3 — cartes « 3 solutions », diaporama, préchargeur, FormSub
 
 3. Attendre une minute, puis Ctrl+F5 sur https://joanacodes.github.io/pilotech/
 
-4. FormSubmit : faire UN envoi de test depuis le site en ligne. L'adresse fabrice.pilotech@gmail.com reçoit
-   un e-mail « Activate form » : cliquer le lien une fois. Ensuite tout arrive dans cette boîte.
+4. Formulaires : ils passent par le service d'envoi Pilotech (Cloudflare Worker), rien à activer.
+   Les demandes arrivent dans la boîte fabrice.pilotech@gmail.com.
 
 Fichiers inclus :
   README.md

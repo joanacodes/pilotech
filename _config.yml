@@ -42,11 +42,11 @@ company:
     vmi: "https://pilotech-vmi.fr"
     invisible: "https://www.pilotech.eu" # site Squarespace actuel (Teknopoint)
 
-# ---- Formulaires : FormSubmit (aucun backend requis) ----
-# Au premier envoi, FormSubmit envoie un e-mail de confirmation à cette adresse.
+# ---- Formulaires : service d'envoi Pilotech (Cloudflare Worker « forms-pilotech ») ----
+# Il transmet chaque demande par e-mail à fabrice.pilotech@gmail.com.
+# L'adresse de réception se règle dans le Worker (dépôt joanacodes/forms-pilotech).
 forms:
-  destinataire: "fabrice.pilotech@gmail.com"
-  endpoint_base: "https://formsubmit.co/"
+  endpoint: "https://forms-pilotech.A-REMPLACER.workers.dev/"
 
 # ---- Navigation principale ----
 nav:
